@@ -85,6 +85,43 @@ View Page with YouTube Player
 
 You need to have Java and Maven installed and configured locally.
 
+#### Database Credentials Configuration
+
+The application uses environment variables for database credentials to avoid storing sensitive information in the repository. You must set the following environment variables before running the application with the `dev` or `prod` profiles:
+
+| Environment Variable | Description | Required |
+|---------------------|-------------|----------|
+| `SPRING_DATASOURCE_PASSWORD` | Database password | Yes (for dev/prod profiles) |
+| `SPRING_DATASOURCE_USERNAME` | Database username | No (defaults to `root` in dev profile) |
+| `MYSQL_HOST` | MySQL host address | No (defaults to `localhost`) |
+
+**Setting environment variables:**
+
+On Linux/macOS:
+```bash
+export SPRING_DATASOURCE_PASSWORD=your_password
+export SPRING_DATASOURCE_USERNAME=your_username
+```
+
+On Windows (Command Prompt):
+```cmd
+set SPRING_DATASOURCE_PASSWORD=your_password
+set SPRING_DATASOURCE_USERNAME=your_username
+```
+
+On Windows (PowerShell):
+```powershell
+$env:SPRING_DATASOURCE_PASSWORD="your_password"
+$env:SPRING_DATASOURCE_USERNAME="your_username"
+```
+
+Alternatively, you can pass them directly when running the application:
+```bash
+SPRING_DATASOURCE_PASSWORD=your_password mvn spring-boot:run -Dspring-boot.run.profiles=dev
+```
+
+> **Note**: The `test` profile uses an H2 in-memory database and does not require these environment variables.
+
 Open the `crud-spring` project in your favorite IDE as a Maven project and execute it as Spring Boot application.
 
 ### Executing the front-end
