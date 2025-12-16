@@ -98,6 +98,16 @@ describe('CoursesComponent', () => {
     expect(navArgs[1]).toEqual({ relativeTo: activatedRouteSpy });
   });
 
+  it('should navigate to view screen when onView', () => {
+    const course = { _id: '1', name: '', category: '' };
+    component.onView(course); // trigger action
+    const spy = routerSpy.navigate as jasmine.Spy;
+    expect(spy).toHaveBeenCalledTimes(1);
+    const navArgs = spy.calls.first().args;
+    expect(navArgs[0]).toEqual(['view', course._id]);
+    expect(navArgs[1]).toEqual({ relativeTo: activatedRouteSpy });
+  });
+
   it('should open ErrorDialogComponent onError', async () => {
     loader = TestbedHarnessEnvironment.documentRootLoader(fixture);
     fixture.detectChanges();

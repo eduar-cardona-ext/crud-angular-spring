@@ -47,4 +47,35 @@ describe('CourseViewComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should load course from route data on init', () => {
+    expect(component.course).toEqual(coursesMock[0]);
+  });
+
+  it('should set selectedLesson to first lesson on init', () => {
+    expect(component.selectedLesson).toEqual(coursesMock[0].lessons![0]);
+  });
+
+  it('should change selectedLesson when display is called', () => {
+    const newLesson = { _id: '2', name: 'Lesson 2', youtubeUrl: 'xyz123abc45' };
+    component.display(newLesson);
+    expect(component.selectedLesson).toEqual(newLesson);
+  });
+
+  it('should return true when displaySelectedLesson is called with selected lesson', () => {
+    const selectedLesson = component.selectedLesson;
+    expect(component.displaySelectedLesson(selectedLesson)).toBeTrue();
+  });
+
+  it('should return false when displaySelectedLesson is called with different lesson', () => {
+    const differentLesson = { _id: '99', name: 'Different Lesson', youtubeUrl: 'different123' };
+    expect(component.displaySelectedLesson(differentLesson)).toBeFalse();
+  });
+
+  it('should update video dimensions on resize', () => {
+    component.onResize();
+    expect(component.videoWidth).toBeDefined();
+    expect(component.videoHeight).toBeDefined();
+    expect(component.videoHeight).toBe(component.videoWidth * 0.6);
+  });
 });

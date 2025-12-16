@@ -60,4 +60,11 @@ describe('CoursesListComponent', () => {
     component.onAdd();
     expect(component.add.emit).toHaveBeenCalled();
   });
+
+  it('Should emit event when click on view', () => {
+    spyOn(component.view, 'emit');
+    const course = coursesMock[0];
+    component.onView(course);
+    expect(component.view.emit).toHaveBeenCalledWith(course);
+  });
 });
